@@ -39,9 +39,7 @@ module.exports = function(app, passport, db) {
     app.put('/messages', (req, res) => {
       db.collection('messages')
       .findOneAndUpdate({name: req.body.name, msg: req.body.msg}, {
-        $set: {
-          thumbUp:req.body.thumbUp + 1
-        }
+         $inc: { [req.body.thumb]: 1 } 
       }, {
         sort: {_id: -1},
         upsert: true
@@ -103,6 +101,15 @@ module.exports = function(app, passport, db) {
         user.local.password = undefined;
         user.save(function(err) {
             res.redirect('/profile');
+        });
+    });
+
+      app.get('/connect/local', isLoggedIn, function(req, res) {
+        var user            = req.user;
+        user.local.email    = undefined;
+        user.local.password = undefined;
+        user.save(function(err) {
+            res.redirect('/signup');
         });
     });
 

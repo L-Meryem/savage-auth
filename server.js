@@ -6,14 +6,22 @@ var express  = require('express');
 var app      = express();
 var port     = process.env.PORT || 8080;
 const MongoClient = require('mongodb').MongoClient
-var mongoose = require('mongoose');
+var mongoose = require('mongoose'); //easy schema, validation
 var passport = require('passport');
-var flash    = require('connect-flash');
+var flash    = require('connect-flash'); //cool html msgs
 
-var morgan       = require('morgan');
-var cookieParser = require('cookie-parser');
-var bodyParser   = require('body-parser');
-var session      = require('express-session');
+var morgan       = require('morgan'); //middleware logger
+var cookieParser = require('cookie-parser'); //store data on client side
+var bodyParser   = require('body-parser'); //extarcts body from a post req 
+//replace by
+app.use(express.json()); // json -> js obj
+app.use(express.urlencoded({ extended: true }));// handles data sent from form post name=Meryem&age=250 (URL-encoded form data)
+//.use() middleware that runs of req
+//////
+var session      = require('express-session');// users' sessions stored server side? stateless? wot?
+// user id as cookie
+// data tied to that id on server
+// req sent with that id get the user info???
 
 var configDB = require('./config/database.js');
 
